@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .home-link {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .home-link a {
+            background-color: rgba(26, 35, 126, 0.8);
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .home-link a:hover {
+            background-color: rgba(26, 35, 126, 1);
+        }
+
+        header {
+            background-color: #1a237e;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            width: 100%;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        #slides {
+            margin-bottom: 30px;
+        }
+
+        .slideshow-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide-wrapper {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .slide-wrapper img {
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .events {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            background-color: #1a237e;
+            padding: 1.5rem;
+            margin: -20px -20px 20px -20px;
+            border-radius: 10px 10px 0 0;
+            font-size: 1.8rem;
+        }
+
+        .events-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .events-table thead {
+            background-color: #1a237e;
+            color: white;
+        }
+
+        .events-table th,
+        .events-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .events-table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .calendar {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .calendar iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        footer {
+            background-color: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-content p {
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.8;
+        }
+
+        @media screen and (max-width: 768px) {
+            .home-link {
+                top: 5px;
+                left: 10px;
+            }
+
+            .events-container {
+                grid-template-columns: 1fr;
+            }
+
+            .slide-wrapper img {
+                height: 150px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .home-link {
+                top: 3px;
+                left: 5px;
+            }
+
+            .home-link a {
+                font-size: 0.85rem;
+                padding: 6px 10px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            main {
+                padding: 10px;
+            }
+
+            .slide-wrapper img {
+                height: 120px;
+            }
+
+            .events-table th,
+            .events-table td {
+                padding: 8px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="home-link">
+        <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+    </div>
+    
+    <header>
+        <h1>KSIT Alumni Portal</h1>
+    </header>
+
+    <main>
+        <section id="slides">
+            <div class="slideshow-container">
+                <marquee behavior="scroll" direction="left" scrollamount="10">
+                    <div class="slide-wrapper">
+                        <img src="https://media.licdn.com/dms/image/D5612AQE-MyT6EjJ3VA/article-cover_image-shrink_720_1280/0/1707483130571?e=2147483647&v=beta&t=tN4SnB97m0kb5cSpj2n9QDIMqJqYroKVfl21iNSFucQ" alt="Event 1">
+                        <img src="https://miro.medium.com/v2/resize:fit:1000/1*Cut6FXU9_lkkIDgu7385jA.jpeg" alt="Event 2">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsjM2a5yl7cSwxtfATXtfmDmWr7Db5L78rRg&s" alt="Event 3">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQofWF_sxqeq_RwPpeP2gfCT9ruvgtNmId1Yg&s" alt="Event 4">
+                        <img src="https://abs.edu.in/wp-content/uploads/2020/03/College-Fests-asian-business-school-noida.jpg" alt="Event 5">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToAw0jpee9PqIjo0dT0nrCadxl4nq6SIEZ0g&s" alt="Event 6">
+                    </div>
+                </marquee>
+            </div>
+        </section>
+
+        <section class="events">
+            <h1 class="section-title">Upcoming Events</h1>
+            <div class="events-container">
+                <table class="events-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Annual Alumni Meet</td>
+                            <td>20th December 2024</td>
+                        </tr>
+                        <tr>
+                            <td>Guest Lecture Series</td>
+                            <td>10th January 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Hackathon 2024</td>
+                            <td>25th February 2025</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="calendar">
+                    <iframe src="https://calendar.google.com/calendar/embed?src=en.indian%23holiday%40group.v.calendar.google.com&ctz=Asia%2FKolkata" frameborder="0" scrolling="no"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 K.S. Institute of Technology. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
